@@ -1,0 +1,935 @@
+:root {
+    --bg-color: #EBEEF3;
+    --sections-color: #FFFFFF;
+    --card-color: #F6F8FB;
+    --border-color: #D3D9E3;
+    --text-color: #171A1F;
+    --sec-text-color: #59606E;
+    --accent-color:  #C7343A;
+    --accent-hover-color: #A02328;
+    --header-footer-bg-color: #FFFFFF;
+    --video-bg-color: #14161A;
+
+    /*Radius*/
+    --radius-m: 10px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1C1D1F;
+    --sections-color: #26282B;
+    --card-color: #303236;
+    --border-color: #3D3F44;
+    --text-color: #EDEDEF;
+    --sec-text-color: #9A9CA1;
+    --accent-color:  #E5484D;
+    --accent-hover-color: #C93A3F;
+    --header-footer-bg-color: #26282B;
+    --video-bg-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track{
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb{
+    background-color: var(--border-color);
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+*::-webkit-scrollbar-thumb:hover{
+    background-color: var(--accent-color);
+    transition: background-color 0.2s;
+}
+
+html{
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+body{
+    /*Deklarierung von BODY GRID */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+    "header"
+    "main"
+    "footer";
+
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/*HEADER */
+
+header{
+    grid-area: header; /*Gridarea Gruppe von BODY */
+
+    /*Deklarierung von HEADER FLEXBOX */
+    display: flex;
+    align-items: center;
+
+    background-color: var(--header-footer-bg-color);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+h1{
+    color: var(--accent-color);
+    margin: 20px;
+}
+
+nav{
+    margin: 20px;
+}
+
+a{
+    margin: 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.2s;
+}
+
+a:hover{
+    color: var(--accent-hover-color);
+    transition: color 0.2s;
+}
+
+.header-features{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 20px;
+    gap: 10px;
+}
+
+#toggle{
+    border-radius: var(--radius-m);
+    border-color: var(--text-color);
+    background-color: var(--sections-color);
+    color: var(--text-color);
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: 15px;
+    margin-right: 15px;
+    
+    cursor: pointer;
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#toggle:hover{
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 3px #999;
+    transform: translateY(-2px);
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#toggle:active{
+    box-shadow: 0 1px #666;
+    transform: translateY(2px);
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.dropdown-menu{
+    position: relative;
+}
+
+#watchlist-button{
+    border-radius: var(--radius-m);
+    border-color: var(--text-color);
+    background-color: var(--sections-color);
+    color: var(--text-color);
+    padding-left: 10px;
+    padding-right: 10px;
+    cursor: pointer;
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#watchlist-button:hover{
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 3px #666;
+    transform: translateY(-2px);
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#watchlist-button.pressed{
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 1px #666;
+    transform: translateY(2px);
+    transition: color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#watchlist{
+    display: none;
+    position: absolute;
+    top: 150%;
+    right: 0;
+    width: 200px;
+    background-color: var(--sections-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-m);
+    padding: 10px;
+}
+
+#watchlist.open{
+    display: block;
+}
+
+.watchlist-entry{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.watchlist-entry span{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+}
+
+.watchlist-entry a {
+    margin: 0;
+}
+
+.watchlist-entry button{
+    flex: 0 0 auto;
+    background: none;
+    border: none;
+    color: var(--sec-text-color);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.watchlist-entry button:hover{
+    color: var(--accent-color);
+    transition: color 0.2s;
+}
+
+.watchlist-empty{
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sec-text-color);
+    text-align: center;
+}
+
+/*MAIN */
+
+main{
+    grid-area: main; /*Gridarea Gruppe von BODY */
+
+    /*Deklarierung von MAIN GRID */
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+    "hero"
+    "projectlist";
+}
+
+/*HERO PROJECT */
+
+#hero_project{
+    grid-area: hero; /*Gridarea Gruppe von MAIN */
+
+    /*Deklarierung von HERO GRID */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.35fr);
+    grid-template-areas:
+    "herovideo herodescription";
+    
+    padding: 15px;
+    background-color: var(--video-bg-color);
+    border-bottom: 2px solid var(--border-color)
+}
+
+#hero_video{
+    grid-area: herovideo;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    margin: 5px;
+    padding: 5px;
+}
+
+#hero_video video{
+    width: 100%;
+    max-width: 900px;
+    max-height: 70vh;
+    border-radius: var(--radius-m);
+    display: block;
+    aspect-ratio: 16/9;
+}
+
+.no-video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--sec-text-color);
+    width: 100%;
+    max-width: 900px;
+    max-height: 70vh;
+    aspect-ratio: 16/9;
+    margin: auto;
+}
+
+#hero_description{
+    grid-area: herodescription;
+
+    display: flex;
+    flex-direction: column;
+
+    max-height: 70vh;
+    background-color: var(--sections-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-m);
+    padding: 10px;
+    position: relative;
+}
+
+#hero_titel{
+    font-size: clamp(1.2rem, 1.8vw, 2rem);
+    margin:10px;
+
+    color: var(--accent-hover-color);
+    text-align: center;
+}
+
+#hero_semester{
+    margin:10px;
+    color: var(--sec-text-color);
+    text-align: center;
+}
+
+#hero_text{
+    flex: 1;
+
+    font-size: 1.25rem;
+    margin:10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+}
+
+.hero-project-button{
+    margin-bottom: 5px;
+    padding: 10px;
+    align-self: center;
+    cursor: pointer;
+    border-radius: var(--radius-m);
+    border-color: var(--accent-color);
+    color: var(--text-color);
+    background-color: var(--sections-color);
+    transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s;
+}
+
+.hero-project-button:hover{
+    background-color: var(--accent-color);
+    box-shadow: 0 2px #666;
+    transform: translateY(-2px);
+    transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s;
+}
+
+.hero-project-button:active{
+    box-shadow: 0 1px #666;
+    transform: translateY(2px);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+/*PROJECT LIST*/
+
+.projectlist{
+    grid-area: projectlist; /*Gridarea Gruppe von MAIN */
+
+    background-color: var(--sections-color);
+    border-radius: var(--radius-m);
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+h2{
+    padding: 10px 0px 0px 10px;
+}
+
+.project-container{
+    /*Deklarierung von PROJECT-CONTAINER GRID */
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+
+    gap: 15px;
+    padding: 15px 25px;
+}
+
+.project{
+    display: flex;
+    flex-direction: column;
+    
+    background-color: var(--card-color);
+    border: 5px solid var(--border-color);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    position: relative;
+}
+
+.project:hover{
+    border-color: var(--accent-color);
+    box-shadow: 0 5px #666;
+    transform: translateY(-2px);
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+}
+
+.project:active{
+    box-shadow: 0 1px #666;
+    transform: translateY(2px);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.project-img{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+}
+
+.project-text{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    height: 2.6em;
+    line-height: 1.3;
+    text-align: center;
+    margin: 8px 5px;
+    font-size: clamp(0.85rem, 1vw, 1.2rem);
+    color: var(--sec-text-color);
+    cursor: context-menu;
+}
+
+.project-semester{
+    margin: 8px 5px;
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--sec-text-color);
+}
+
+.heart{
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 1.5rem;
+    font-size: 1.3rem;
+    border: none;
+    background: none;
+    color: var(--sec-text-color);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.heart:hover{
+    color: var(--accent-color);
+    transform: scale(1.2);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.heart.active{
+    color: var(--accent-color);
+    transition: color 0.2s, transform 0.2s;
+}
+
+/*FOOTER*/
+
+footer{
+    grid-area: footer; /*Gridarea Gruppe von BODY */
+
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    background-color: var(--header-footer-bg-color);
+    color: var(--sec-text-color);
+    border-top: 2px solid var(--border-color)
+}
+
+
+/*DETAIL SEITE*/
+#detail_video{
+    padding: 15px;
+    background-color: var(--video-bg-color);
+    text-align: center;
+}
+
+#detail_video video{
+    width: 100%;
+    max-width: 900px;
+    max-height: 70vh;
+    border-radius: var(--radius-m);
+    display: block;
+    margin: auto;
+    aspect-ratio: 16/9;
+}
+
+#detail_description{
+    /*Deklarierung von DETAIL DESCRIPTION GRID */
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: repeat(auto);
+    grid-template-areas:
+    "title semester"
+    "team text"
+    "team text";
+
+    position: relative;
+    padding: 15px;
+    margin: 15px;
+    margin-left: 100px;
+    margin-right: 100px;
+    background-color: var(--sections-color);
+    border-radius: var(--radius-m);
+}
+
+#detail_title{
+    grid-area: title; /*Gridarea Gruppe von DETAIL DESCRIPTION */
+
+    margin: 5px;
+    font-size: 30px;
+    color: var(--accent-hover-color);
+    text-align: center;
+}
+
+#detail_semester{
+    grid-area: semester; /*Gridarea Gruppe von DETAIL DESCRIPTION */
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 20px;
+    margin: 5px;
+    margin-left: 20px;
+    font-size: 17px;
+}
+
+#detail_team{
+    grid-area: team; /*Gridarea Gruppe von DETAIL DESCRIPTION */
+
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+    font-size: 25px;
+    background-color: var(--card-color);
+    border-radius: var(--radius-m);
+    text-align: center;
+}
+
+#team-text{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--card-color);
+    padding: 10px;
+}
+
+#detail_team li{
+    margin: 10px 15px;
+    font-size: 17px;
+    text-align: center;
+    list-style-type: none;
+}
+
+#detail_text{
+    grid-area: text; /*Gridarea Gruppe von DETAIL DESCRIPTION */
+
+    margin: 5px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+    font-size: 20px;
+    padding: 10px;
+}
+
+/*SEARCH SEITE*/
+.search-wrapper{
+    display: flex;
+    justify-content: center;
+
+    padding: 40px;
+    max-height: 250px;
+}
+
+.search-bar{
+    width: 100%;
+    max-width: 600px;
+    min-width: 200px;
+    min-height: 40px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 900px;
+    border: 3px solid var(--border-color);
+    background-color: var(--card-color);
+    color: var(--text-color);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.search-bar:hover{
+    border-color: var(--accent-hover-color);
+    box-shadow: 0px 2px #666;
+    transform: translateY(-2px);
+}
+
+.search-bar:focus{
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 1px 2px #666;
+    transform: translateY(-2px);
+}
+
+.search-results{
+    /*Deklarierung von SEARCH-RESULTS GRID */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    align-items: start;
+    justify-content: center;
+
+    gap: 15px;
+    padding: 15px 25px;
+}
+
+.no-results, .load-error {
+    grid-column: 1 / -1;
+
+    text-align: center;
+    color: var(--sec-text-color);
+}
+
+/*RESPONSIVE DESIGN*/
+
+/*
+Desktop, landscape (breit): 1920 × 1080
+Ist der Standard im CSS ; deswegen nicht nötig
+*/
+
+/*Desktop, landscape (schmal): 500 × 1080*/
+@media (max-width: 874px) and (min-width: 403px){
+    /*HEADER */
+
+    header{
+        flex-direction: column;
+        align-items: center;
+
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    h1{
+        font-size: 1.3rem;
+        margin: 0;
+    }
+
+    nav{
+        margin: 0;
+    }
+
+    a{
+        margin: 10px;
+    }
+
+    .header-features{
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #watchlist{
+        width: 180px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /*HERO PROJECT */
+
+    #hero_project{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "herovideo"
+        "herodescription";
+    }
+
+    #hero_description{
+        max-height: 60vh;
+    }
+
+    #hero_text{
+        font-size: 1rem;
+        max-height: 60vh;
+    }
+
+    /*PROJECT LIST*/
+
+    .projectlist{
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .project-container{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        padding: 10px;
+    }
+
+    /*DETAIL SEITE*/
+
+    #detail_description{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "title" "semester" "team" "text";
+
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    #detail_title{
+        font-size: 22px;
+    }
+
+    #detail_semester{
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #detail_text{
+        font-size: 16px;
+    }
+
+    /*SEARCH SEITE*/
+
+    .search-wrapper{
+        padding: 20px 10px;
+    }
+
+    .search-results{
+        grid-template-columns: repeat(auto-fit, minmax(140px, 200px));
+
+        gap: 10px;
+        padding: 10px;
+    }
+}
+
+/*Mobile, landscape: 874 × 402*/
+@media (max-height: 402px){
+    /*HEADER */
+    
+    header{
+        position: static;
+    }
+
+    h1{
+        font-size: 1.2rem;
+        margin: 8px 15px;
+    }
+
+    nav{
+        margin: 8px 5px;
+    }
+
+    /*HERO PROJECT */
+
+    #hero_project{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "herovideo"
+        "herodescription";
+    }
+
+    #hero_video video , .no-video{
+        max-height: 60vh;
+    }
+
+    #hero_description{
+        max-height: 60vh;
+    }
+
+    /*PROJECT LIST*/
+
+    .project-container{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 10px;
+        padding: 10px;
+    }
+
+    /*FOOTER*/
+
+    footer{
+        margin-top: 15px;
+        padding: 15px;
+    }
+
+    /*DETAIL SEITE*/
+
+    #detail_description{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "title" "semester" "team" "text";
+
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    #detail_video video{
+        max-height: 60vh;
+    }
+}
+
+/*Mobile, portrait: 402 × 874*/
+@media (max-width: 402px){
+    /*HEADER */
+
+    header{
+        flex-direction: column;
+        align-items: center;
+
+        gap: 8px;
+        padding: 8px 0;
+    }
+
+    h1{
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    nav{
+        margin: 0;
+    }
+
+    a{
+        margin: 8px;
+    }
+
+    .header-features{
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #watchlist{
+        width: 170px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /*HERO PROJECT */
+
+    #hero_project{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "herovideo"
+        "herodescription";
+
+        padding: 8px;
+    }
+
+    #hero_description{
+        max-height: 60vh;
+    }
+
+    #hero_titel{
+        font-size: 1.2rem;
+    }
+
+    #hero_text{
+        font-size: 0.95rem;
+    }
+
+    /*PROJECT LIST*/
+
+    .projectlist{
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+    .project-container{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+        padding: 8px;
+    }
+
+    /*DETAIL SEITE*/
+
+    #detail_description{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "title" "semester" "team" "text";
+
+        margin-left: 8px;
+        margin-right: 8px;
+        padding: 8px;
+    }
+
+    #detail_title{
+        font-size: 20px;
+    }
+
+    #detail_semester{
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #detail_team{
+        font-size: 20px;
+    }
+
+    #detail_text{
+        font-size: 15px;
+    }
+
+    /*SEARCH SEITE*/
+    .search-wrapper{
+        padding: 15px 8px;
+    }
+
+    .search-results{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+        padding: 8px;
+    }
+}
